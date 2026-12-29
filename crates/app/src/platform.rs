@@ -24,6 +24,8 @@ extern "C" {
     pub fn random(length: u32) -> Vec<u8>;
     pub fn download(name: &str, text: &str);
     pub fn can_download() -> bool;
+    #[wasm_bindgen(js_name = check_updates)]
+    fn check_updates_js() -> js_sys::Promise;
 }
 
 async fn text(promise: js_sys::Promise) -> Option<String> {
@@ -60,4 +62,9 @@ pub async fn take() -> Vec<String> {
 pub fn now() -> Now {
     let date = js_sys::Date::new_0();
     Now { ms: date.get_time() as u64, offset: -date.get_timezone_offset() as i32 }
+}
+
+/// What the Android app found when asked for a newer version
+pub async fn check_updates() -> String {
+    text(check_updates_js()).await.unwrap_or_default()
 }

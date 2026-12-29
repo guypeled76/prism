@@ -409,8 +409,35 @@ fn settings_page(store: Store) -> impl IntoView {
         {reminders}
         {sync_settings(store)}
         {data_settings(store)}
+        {(platform::kind() == "android").then(updates)}
         <p class="note">{move || store.message.get()}</p>
         <p class="note">"Prism " {env!("CARGO_PKG_VERSION")} ". A support tool, not a medical device."</p>
+    }
+}
+
+/// The app looks on its own when opened; this looks now.
+fn updates() -> impl IntoView {
+    let status = RwSignal::new(String::new());
+    let ask = move |_| {
+        status.set("Checking…".into());
+        spawn_local(async move {
+            let found = platform::check_updates().await;
+            status.set(match found.strip_prefix("newer ") {
+                Some(version) => format!("Prism {version} is available."),
+                None => match found.as_str() {
+                    "current" => "Prism is up to date.".into(),
+                    "busy" => "Already busy with an update.".into(),
+                    _ => "Couldn't check. Try again when you are online.".into(),
+                },
+            });
+        });
+    };
+    view! {
+        <section class="task">
+            <h3>"Updates"</h3>
+            <button on:click=ask>"Check for updates"</button>
+            <p class="about" role="status">{move || status.get()}</p>
+        </section>
     }
 }
 

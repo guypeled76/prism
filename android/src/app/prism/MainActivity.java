@@ -30,6 +30,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private Auth auth;
     private Shares shares;
+    private Updates updates;
     private ValueCallback<Uri[]> choosing;
 
     @Override
@@ -52,12 +53,20 @@ public class MainActivity extends Activity {
         auth = new Auth(this, web);
         web.addJavascriptInterface(auth, "PrismAuth");
         web.addJavascriptInterface(new Alarms(this), "PrismAlarms");
+        updates = new Updates(this, web);
+        web.addJavascriptInterface(updates, "PrismUpdates");
         shares = new Shares();
         web.addJavascriptInterface(shares, "PrismShare");
         // Not again when the app is restored, or opened from the recent apps
         boolean again = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
         if (state == null && !again) receive(getIntent());
         web.loadUrl("https://" + HOST + "/");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        updates.check();
     }
 
     @Override

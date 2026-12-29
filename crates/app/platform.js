@@ -120,3 +120,12 @@ export function download(name, text) {
 export function can_download() {
   return !android();
 }
+
+// Resolves with "newer <version>", "current", "busy" or "unknown". Only the
+// Android app can update itself.
+export function check_updates() {
+  return new Promise((resolve) => {
+    window.prismChecked = resolve;
+    window.PrismUpdates.checkNow();
+  });
+}

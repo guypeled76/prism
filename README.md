@@ -45,6 +45,18 @@ Needs the Android SDK (platform 36) and Java 17 or later.
 sh android/build.sh install   # onto a phone with USB debugging on
 ```
 
+### Releases
+
+The installed app looks at the latest release of
+[prism-releases](https://github.com/guypeled76/prism-releases) when opened, and
+offers to install it if it is newer. Settings, Updates checks on request. To
+publish one, raise the version in `Cargo.toml`, give the unreleased changes in
+[CHANGELOG.md](CHANGELOG.md) that number, and run `sh android/release.sh`.
+The repository has to exist and be public.
+
+Android only installs an update signed with the same key, which is this
+computer's debug key: keep a copy of `~/.android/debug.keystore`.
+
 ## Website
 
 `sh tools/publish_web.sh` publishes it to GitHub Pages of a releases repository.

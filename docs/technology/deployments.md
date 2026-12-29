@@ -45,7 +45,7 @@ A plain Android web view with the built app inside, not Tauri, so no NDK is need
 | `Calendar` | Reads the device calendar (not built yet) |
 | `Model` | Runs Gemma 4 through LiteRT-LM (not built yet) |
 | `Shares` | Takes in text, links and files sent from other apps |
-| `Updates` | Installs a newer release, as in Playmate (not built yet) |
+| `Updates` | Installs a newer release (as in Playmate) |
 
 ### Reminders without native code in the loop
 
@@ -60,7 +60,7 @@ The cost: a change made on another device is unknown to the phone until Prism is
 
 ## Releases
 
-One version number in the workspace `Cargo.toml` for all three, a `CHANGELOG.md`, and `android/release.sh` publishing the APK. Android installs an update only if signed with the same key, so a release key is made and backed up before the first release.
+One version number in the workspace `Cargo.toml` for all three, a `CHANGELOG.md`, and `android/release.sh` publishing the APK to the `prism-releases` repository, where installed apps look for updates. As in Playmate, the APK is signed with the development computer's debug key. Android installs an update only if signed with the same key, so that file is backed up. Handing the app to others, or to a store, calls for a release key first, and changing keys means reinstalling.
 
 ## Spike
 
