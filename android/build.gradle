@@ -1,0 +1,54 @@
+// The Android app. Built by build.sh, which makes the web app first.
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+// Shared with the web app and the extension
+def version = (file('../Cargo.toml').text =~ /(?m)^version = "(.*)"/)[0][1]
+def parts = version.split('\\.').collect { it.toInteger() }
+
+layout.buildDirectory = file('../target/android/gradle')
+
+android {
+    namespace 'app.prism'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.prism'
+        minSdk 26
+        targetSdk 36
+        versionName version
+        // Android only installs over a lower number: 1.2.3 becomes 10203.
+        versionCode parts[0] * 10000 + parts[1] * 100 + parts[2]
+    }
+
+    buildTypes {
+        release {
+            // Signed with this computer's debug key, as earlier releases were:
+            // fine for your own phone, not for a store.
+            signingConfig signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['../target/android/assets']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // To sign in with Google
+    implementation 'com.google.android.gms:play-services-auth:22.0.0'
+}

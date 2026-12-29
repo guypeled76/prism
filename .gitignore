@@ -1,0 +1,5 @@
+/target
+/crates/app/dist
+.DS_Store
+/android/.gradle
+/.cargo/config.toml

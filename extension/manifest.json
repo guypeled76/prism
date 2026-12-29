@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Prism",
+  "version": "0.1.0",
+  "description": "The one next step, beside your work. Add any page or selection for later.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwxRExQxIbU3ShLfCtJ9ff+kguK23jkZUFoRb6DEKLZ9or9tPxFWmrbymOyqQ6tx0y9076ZInO/twcfTQ3js3Hf6N1FIdFJgzbcW8I1u9+YyUXiXb/ij6G7XicqiV8xcy3wd3rP2bdIwugzcPTjr4nZa2weddIjYsBYtGlVMAaq2Fhi8oWMOsFXBJ88EPLIwFTb20NTBw4A8TXH1+afhf1WL5v+4cU4fn2/gDYKzIuBS637rMzTWeMr+IqyWdPLTlXWGRXXswtckhMB/O/q0E3rvqWo18aKPp6O3kIILHb4XxQv4hmtDkaJpewFq9AxxKNH+riOZp8tCNWQRRhM90CwIDAQAB",
+  "minimum_chrome_version": "116",
+  "action": { "default_title": "Open Prism" },
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "index.html" },
+  "commands": {
+    "add-page": { "suggested_key": { "default": "Alt+Shift+P" }, "description": "Add this page to Prism" }
+  },
+  "permissions": ["activeTab", "alarms", "contextMenus", "identity", "notifications", "sidePanel", "storage"],
+  "host_permissions": ["https://www.googleapis.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

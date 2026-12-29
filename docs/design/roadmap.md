@@ -11,6 +11,8 @@ The MVP proves one loop: *capture or upload → LLM plans tiny steps → Now car
 | 3. Supports | Body doubling and accountability buddy over [Nostr](../technology/nostr.md); home-screen widget; smartwatch; medication window; maintenance mode; audio lessons; real-world rewards | Retention holds through low-energy weeks |
 | 4. Ecosystem | Accountability buddy; coach / therapist share view (user-controlled); integrations (Notion, Google Classroom, Canvas) | Partner pilots |
 
+**Built so far (Dec 2026):** capture, tasks and steps, Now card, XP and momentum, energy check-in, reminders (app, extension), Drive sync, backup. The reminders have not yet been tried on a phone or in a loaded extension.
+
 **Success metrics** (no time-in-app metric)
 
 - Initiation rate: share of shown steps that get started within 10 minutes.
@@ -30,7 +32,7 @@ The MVP proves one loop: *capture or upload → LLM plans tiny steps → Now car
 - [ ] How much autonomy should the agent have to reschedule without asking? Likely a user setting with a conservative default.
 - [ ] Business model that avoids engagement incentives: subscription, student pricing, or institutional (university disability services) licences?
 - [ ] Which clinical / lived-experience advisors validate the knowledge base and trait wording?
-- [ ] Encryption key recovery for Drive sync: passphrase vs keychain + recovery code (see [Google sync](../technology/google-sync.md)).
+- [x] Encryption key for Drive sync: a recovery code made on the first device (see [Google sync](../technology/google-sync.md)).
 - [ ] Local-only mode for users without a Google account?
 - [ ] Live body-doubling rooms: worth the moderation and safety cost in phase 3?
 - [ ] Journal: open questions on sharing, resurfacing frequency and the pattern mirror are tracked in [journal](journal.md).

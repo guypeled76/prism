@@ -20,7 +20,7 @@ The files are listed in the [data model](../design/data-model.md#files-in-drive)
 
 ## When it syncs
 
-On opening, on leaving and returning, when the network is back, every five minutes while in view, after finishing a step, and on *Sync now*. The extension also syncs on an alarm. Changes appear on another device when that device next syncs; nothing is pushed.
+On opening, on leaving and returning, when the network is back, every five minutes while in view, after changes, and on *Sync now*. Changes appear on another device when that device next syncs; nothing is pushed.
 
 ## Sign-in
 
@@ -41,17 +41,17 @@ Client IDs are public values. No client secret exists or is committed.
 
 ## Privacy
 
-The design keeps client-side encryption, which Playmate does not have, because journal and state data are health-adjacent. Files are encrypted in `crates/core` before upload. A second device needs the key: from a passphrase or a recovery code, to be decided ([roadmap](../design/roadmap.md)). Signing in also remains optional, with export to a file.
+The design keeps client-side encryption, which Playmate does not have, because journal and state data are health-adjacent. Files are encrypted in `crates/core` before upload. The first device makes a recovery code, which another device needs once; files use XChaCha20-Poly1305. Signing in also remains optional, with export to a file.
 
 ## Risks
 
 | Risk | Mitigation |
 | --- | --- |
-| Lost key means lost Drive copy | The device copy remains; recovery code at setup; plain export |
+| Lost code means lost Drive copy | The device copy remains; recovery code at setup; plain export |
 | Clock differences | Hybrid logical clocks |
 | Two devices plan the same day | A plan is one record per date, newest wins; only the device in use plans |
 | Drive rate limits | Sync on events, not on a tight timer; back off |
-| Google changes its policy | Sync behind a trait; file backup always works |
+| Google changes its policy | File backup always works |
 
 ## Spike
 

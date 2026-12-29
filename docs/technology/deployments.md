@@ -14,7 +14,7 @@
 | Act from the notification | Start, Snooze, Skip | Two buttons: Start, Snooze | No |
 | Capture from elsewhere | Share menu, widget later | Any page or selection, keyboard shortcut | Paste |
 | Calendar | Device calendar | Google Calendar API | Google Calendar API |
-| Sync in the background | No (only while open) | Yes, on an alarm | Only while open |
+| Sync in the background | No (only while open) | Not yet (only while open) | Only while open |
 | On-device model | LiteRT-LM, native | WebGPU | WebGPU |
 | Voice | Android speech services | Web Speech API | Web Speech API |
 
@@ -28,10 +28,10 @@ Static files built with `trunk build --release` and published to GitHub Pages of
 
 Manifest V3, built by `extension/build.sh` from the same app.
 
-- **Capture.** `activeTab` and a collector script read a page only when asked, by the toolbar button, a shortcut or the context menu. The result is a task, a deadline, or study material.
+- **Capture.** A context menu item or a shortcut adds a page, link or selection as a task. The page itself is not read; that comes with study material.
 - **Now card** in the browser's side panel, beside the work.
-- **Nudges** by `chrome.alarms` and `chrome.notifications`, scheduled by `crates/core` loaded in the service worker.
-- **Sync** in the background with `chrome.identity`, which renews the sign-in quietly.
+- **Nudges** by `chrome.alarms` and `chrome.notifications`. As on Android, the app writes the schedule and the worker only follows it, so no WebAssembly runs in the background.
+- **Sync** while a Prism view is open, with `chrome.identity`, which renews the sign-in quietly.
 - **Rules of the store:** all code is in the package (`wasm-unsafe-eval` for WebAssembly, nothing loaded from elsewhere). Model weights are downloaded as data.
 
 ## App
@@ -42,10 +42,10 @@ A plain Android web view with the built app inside, not Tauri, so no NDK is need
 | --- | --- |
 | `Auth` | Google sign-in, which Google refuses inside a web view (as in Playmate) |
 | `Alarms` | Exact alarms and actionable notifications (new) |
-| `Calendar` | Reads the device calendar (new) |
-| `Model` | Runs Gemma 4 through LiteRT-LM (new) |
+| `Calendar` | Reads the device calendar (not built yet) |
+| `Model` | Runs Gemma 4 through LiteRT-LM (not built yet) |
 | `Shares` | Takes in text, links and files sent from other apps |
-| `Updates` | Installs a newer release (as in Playmate) |
+| `Updates` | Installs a newer release, as in Playmate (not built yet) |
 
 ### Reminders without native code in the loop
 

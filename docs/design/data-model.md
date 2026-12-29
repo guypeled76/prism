@@ -34,7 +34,7 @@ IndexedDB, in all three deployments, with a store for records, one for events, o
 
 ## Files in Drive
 
-All in the hidden app folder, encrypted. Each is written by one device only.
+All in the hidden app folder, encrypted. Each is written by one device only. So far only `state-` and `log-` files exist, holding tasks, steps, settings and events; on the device they are kept as one record in IndexedDB.
 
 | File | Contents | Written |
 | --- | --- | --- |
