@@ -4,7 +4,7 @@ Oct 31, 2026 · @Guy Peled
 
 ## 1. Overview
 
-Prism is a mobile companion that acts as an external executive function for AuDHD and ADHD adults: it decides *what to do next, how small to make it, and how to make starting it feel rewarding*, so the user does not have to. The app is a thin, calm client over a synced database; nearly all reasoning (planning, breaking down, adapting, tutoring, profiling) is delegated to an LLM agent.
+Prism is a companion, on the phone and in the browser, that acts as an external executive function for AuDHD and ADHD adults: it decides *what to do next, how small to make it, and how to make starting it feel rewarding*, so the user does not have to. It is one Rust codebase shipped as an Android app, a browser extension and a website. The user's data stays on their devices and in their own Google Drive. Rules in code keep the plan sound; a language model words, breaks down, tutors and suggests.
 
 **Problem.** Most productivity apps assume a working executive system: they store tasks and expect the user to plan, prioritise, start and sustain effort. For AuDHD people those are exactly the failing steps. The result is the familiar cycle: install, over-organise, feel shame at the red overdue list, abandon.
 
@@ -43,10 +43,10 @@ The design is split into linked documents, one per topic, so each can be read an
 | 6 | [Study mode](design/study-mode.md) | Material ingestion, knowledge map, micro-lessons, exam schedules |
 | 7 | [Gamification and reward design](design/gamification.md) | Effort XP, momentum, companion, distraction budget, anti-shame rules |
 | 8 | [Nudges, notifications and colour](design/nudges-and-colour.md) | Nudge types, adaptive rules, colour system, accessibility |
-| 9 | [Architecture](design/architecture.md) | Local-first client, sync, LLM agent, code vs LLM split |
+| 9 | [Architecture](design/architecture.md) | Rust workspace, three deployments, Drive data, models |
 | 10 | [Data model](design/data-model.md) | Core entities and who writes them |
 | 11 | [Safety, privacy and ethics](design/safety-privacy.md) | Medical boundaries, crisis handling, data control |
 | 12 | [MVP scope, roadmap and open questions](design/roadmap.md) | Phases, success metrics, open decisions |
-| 13 | [User stories](design/user-stories.md) | Who wants what, and how the mobile app and the website serve each story |
+| 13 | [User stories](design/user-stories.md) | Who wants what, and how the app, extension and website serve each story |
 | 14 | [Journal](design/journal.md) | Free-form diary: instant acknowledgement, quiet learning, weekly insights, wins memory |
-| 15 | [Technology validation](technology/README.md) | Rust, app + web, local LLM, Google Drive sync, local TTS, local image generation |
+| 15 | [Technology validation](technology/README.md) | Rust, three deployments, on-device model, Google Drive, speech, Claude, Nostr |

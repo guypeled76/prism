@@ -2,19 +2,19 @@
 
 [← Design index](../design.md)
 
-Each user story below is written from the primary persona's point of view and shows how the phone app and the website serve it. The phone is where things get done: the Now card, nudges and rewards. The website is "desk mode", the big screen for planning, study material and reviewing what the app has learned.
+Each user story below is written from the primary persona's point of view and shows how the phone app and the website serve it. The phone is where things get done: the Now card, nudges and rewards. The website is "desk mode", the big screen for planning, study material and reviewing what the app has learned. The extension sits beside the work in the browser.
 
-## How the two surfaces split the work
+## How the three deployments split the work
 
-| | Mobile app (iOS, Android) | Website (PWA) and desktop app |
-| --- | --- | --- |
-| Role | Primary product. In the user's pocket when it is time to start | Companion for desk work: planning, study sessions, bulk upload, review |
-| Home screen | The Now card, nothing else | The Now card in a narrow centre column. Today and the calendar sit in side panels that start collapsed |
-| Input | Voice, camera, swipes, lock-screen actions, widget, watch | Keyboard shortcuts, drag-and-drop, long-form typing |
-| Reminders | Exact alarms, actionable notifications, background re-planning | Only while the tab is open. No exact alarms. Offers to install the app ([T2](../technology/app-and-web.md)) |
-| Shared | Same UI code, same data via sync, same rules for copy, colour and rewards | |
+| | App (Android) | Website (PWA) | Extension |
+| --- | --- | --- | --- |
+| Role | Primary product. In the user's pocket when it is time to start | Desk work: planning, study sessions, bulk upload, review | Capture and focus while working in the browser |
+| Home screen | The Now card, nothing else | The Now card in a narrow centre column, with collapsed side panels | The Now card in the side panel |
+| Input | Voice, camera, swipes, notification actions, share menu | Keyboard, drag-and-drop, long-form typing | Page, selection, shortcut |
+| Reminders | Exact alarms, actionable notifications | None when closed. Offers the app or extension | While the browser runs |
+| Shared | Same UI code, same data through Drive, same rules for copy, colour and rewards | | |
 
-The desktop app uses the website layout but gets native notifications and background jobs while it is running. "Web" in the tables below covers both unless a cell says otherwise.
+"Mobile" in the tables below is the app and "Web" the website. The extension shows the same pages as the website and adds the stories in section L. There is no iOS app: iOS features named below (Focus, Live Activities, lock-screen widgets) wait for one, and smartwatch and widget are phase 3 ([deployments](../technology/deployments.md)).
 
 **Phase** refers to the [roadmap](roadmap.md). *Launch* means it must be in place before any public release, whatever the phase. A dash means the roadmap has not placed the story yet (see [open points](#open-points)).
 
@@ -127,6 +127,14 @@ The desktop app uses the website layout but gets native notifications and backgr
 | US-53 | I want the app to suggest profile changes only when my entries show a pattern, and show me which entries led to it, so that I trust its conclusions | Insights in the weekly "What I learned about you" cards, each linking to the entries behind it | Same insights with the entries expanded | 2 |
 | US-54 | On a hard day, I want to be reminded of a good moment I wrote about, so that one bad day does not erase the good ones | A wins card on low-battery days, at most once a day, quoting my own words | Same card on next visit | 2 |
 | US-55 | I want to mark an entry "just for me", or turn analysis off entirely, so that I can write freely | Toggle on each entry and a global switch in settings. Deleting an entry removes it from all evidence | Same | MVP |
+
+## L. Extension
+
+| ID | Story | Extension | Phase |
+| --- | --- | --- | --- |
+| US-56 | I want to send what I am reading to Prism in one press, so that I do not lose it or open ten tabs "for later" | Toolbar button or context menu on a page or selection makes a task, deadline or study material | MVP |
+| US-57 | I want my next step beside my work, so that I do not drift | Side panel with the Now card and timer | MVP |
+| US-58 | I want to be nudged at my desk even with no Prism tab open | Notification with *Start* and *Snooze* while the browser runs | MVP |
 
 ## Open points
 

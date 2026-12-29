@@ -24,4 +24,22 @@ The data model has 17 core entities; the append-only `Event` log is the source o
 | Event (log) | id, user\_id, at, type, entity\_ref, context (state id, framing, step size), payload | App | Append-only; feeds trait inference and analytics |
 | PlanDiff | id, at, changes\[\], reason, requires\_confirmation, status | Agent | Shown as announcements |
 
-All user content is encrypted at rest; `Material` and embeddings are stored per user with no cross-user retrieval.
+`Material` chunks are searched by text in the core; there are no embeddings in the MVP. API keys are device settings and are not part of the model.
+
+Each editable record also carries a hybrid logical clock per field and a mark of who wrote it (user or model), and a deletion leaves a tombstone. These are what merging uses ([sync](../technology/google-sync.md)).
+
+## On the device
+
+IndexedDB, in all three deployments, with a store for records, one for events, one for files and one for settings of the device.
+
+## Files in Drive
+
+All in the hidden app folder, encrypted. Each is written by one device only.
+
+| File | Contents | Written |
+| --- | --- | --- |
+| `state-<device>.json` | Profile, traits, quests, milestones, tasks, steps, plans, rewards, tombstones | When it changes |
+| `study-<quest>-<device>.json` | Concepts, lessons, cards and their review state | When it changes |
+| `log-<yyyy-mm>-<device>.json` | Events, state snapshots, nudge outcomes | While the month runs |
+| `journal-<yyyy-mm>-<device>.json` | Journal entries of the month | When the month's entries change |
+| `file-<id>` | Uploaded material and journal media | Once |

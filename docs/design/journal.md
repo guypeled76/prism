@@ -28,7 +28,7 @@ The journal is a free-form log where the user writes or says anything about thei
 - **The capture box.** The existing capture classifier gains a fifth class, *note*, alongside event, deadline, task and quest. There is one input everywhere, so the user never has to decide where a thought belongs. Mixed input is split: "good day, also need to email the professor" becomes a note chip and a task chip.
 - **The journal screen.** A timeline of entries with a plain input at the top, for users who want a dedicated diary.
 - **Wind-down prompt (optional).** The existing [wind-down nudge](nudges-and-colour.md) can add "Anything you want to remember about today?". Off by default for the reflective part, never repeated if ignored.
-- **Formats.** Text, voice (transcribed on device; Gemma 4 E2B / E4B accept short audio, to be validated in [T3](../technology/local-llm.md)), a single emoji or mood face, or a photo with an optional caption.
+- **Formats.** Text, voice (turned into text by the system's speech recognition, which may send audio to Google; the user is told before first use), a single emoji or mood face, or a photo with an optional caption.
 
 ## What the journal is used for
 

@@ -13,7 +13,7 @@ Planning is a four-level hierarchy, Quest → Milestone → Task → Step, where
 
 **Capture.** One input box, everywhere: type or speak anything ("dentist thursday 3pm, also need to finish the slides before Monday, and I want to learn guitar"). The LLM classifies each fragment as event, deadline, task, quest or note (a [journal](journal.md) entry), asks at most one clarifying question, and files it. Capture must take under 5 seconds so ideas are not lost to working memory.
 
-**Calendar.** Fixed events (appointments, classes) are imported from device calendars and shown as solid blocks. Deadlines are shown as markers with a visible "time runway" bar that shrinks. Flexible tasks are never pinned to exact times by default; they are placed into *windows* (morning, afternoon, evening) to avoid the shame of a missed 10:00 slot. Each event carries an energy cost and a transition buffer (e.g. 15 minutes before and after, longer for social events, per profile).
+**Calendar.** Fixed events (appointments, classes) are imported from the device calendar (app) or Google Calendar (website, extension) and shown as solid blocks. Deadlines are shown as markers with a visible "time runway" bar that shrinks. Flexible tasks are never pinned to exact times by default; they are placed into *windows* (morning, afternoon, evening) to avoid the shame of a missed 10:00 slot. Each event carries an energy cost and a transition buffer (e.g. 15 minutes before and after, longer for social events, per profile).
 
 **Daily plan.** Each morning (or at first open) the LLM builds "Today" from: hard events, deadlines and their runway, quest milestones, current state and the trait profile. Rules it follows:
 

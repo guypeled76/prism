@@ -2,7 +2,7 @@
 
 [← Technology validation](README.md)
 
-**Verdict: Go.** Small neural TTS models now sound natural enough for lessons and nudges, run faster than real time on phone CPUs, and have Rust-usable runtimes on every target including the browser.
+**Verdict: Go with system voices; neural voices later.** The browser's speech API covers the website and extension. An Android web view has no speech synthesis, so the app uses Android's `TextToSpeech` through a small bridge. Neither needs a download. The neural engines below are an optional later improvement.
 
 ## Where the design uses speech
 
@@ -21,7 +21,7 @@ Speech must be calm, clear, adjustable in speed, and must never be the only chan
 | sherpa-onnx (wrapper for Kokoro, Piper, Matcha, others) | per model | per model | per model | C API with Rust bindings (`sherpa-rs`); iOS, Android, desktop, WASM | Apache 2.0 |
 | OS voices (AVSpeechSynthesizer, Android TextToSpeech, Web Speech API) | none | Varies, often good on iOS | Many | Native plugin / browser API | n/a |
 
-**Recommendation:** Kokoro through `ort` (or sherpa-onnx if it saves integration time) as the default voice; Piper voices for languages Kokoro lacks; OS voices as the zero-download fallback and for users who prefer a familiar system voice.
+**Recommendation:** system voices first. If they prove too harsh for audio lessons, add Kokoro in the browser (kokoro-js) and through sherpa-onnx's Android library.
 
 ## Notes
 
@@ -39,6 +39,4 @@ Speech must be calm, clear, adjustable in speed, and must never be the only chan
 
 ## Spike
 
-Kokoro via `ort` reading three bite cards on the old Android, the iPhone and Chrome.
-
-Pass: first audio within 500 ms of tap; synthesis faster than real time on the old Android; listening panel rates it at least as pleasant as the OS voice.
+Read three bite cards with the system voice on a phone and in Chrome. Pass: audio starts within 500 ms and a listener finds it comfortable for five minutes.

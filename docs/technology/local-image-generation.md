@@ -2,7 +2,7 @@
 
 [← Technology validation](README.md)
 
-**Verdict: Partial. Feasible as an optional extra, not as a core feature.** Distilled diffusion models can make a 512 × 512 image in a few seconds on recent phones and laptops, but the download (1 to 2 GB), memory use (cannot share RAM with the LLM), heat, and weak browser support make it a poor fit for anything the user must wait on. The design does not depend on it today.
+**Verdict: Dropped from the plan.** With a web view app and a browser UI there is no good runtime for it, and the design never depended on it. Art is a curated asset set, combined procedurally. The research below is kept for reference.
 
 ## Where images could help
 
@@ -28,12 +28,4 @@ Licences differ (the Turbo models carry non-commercial or community licences at 
 
 ## Recommendation
 
-1. **MVP: no on-device generation.** Ship a curated asset set for the companion, drops and quest maps, combined procedurally for variety.
-2. **Later, opt-in:** "creative pack" download on capable devices that generates new cosmetic variations overnight while charging, never on demand, never while the LLM is loaded.
-3. **Never** for study content diagrams; use code-rendered diagrams with source citations.
-
-## Spike (only if the opt-in pack is prioritised)
-
-SD-Turbo class model via `candle` or Core ML: generate one 512 × 512 companion variation on the iPhone, mid-range Android and an M-series Mac.
-
-Pass: under 10 s per image on the iPhone and Mac, under 30 s on the Android; under 1% battery per image; device stays below thermal throttling for a batch of 10; licence permits commercial use.
+Do not build it. Use code-drawn diagrams for study content and hand-made assets for the companion and quest maps.

@@ -24,7 +24,8 @@ Prism sends few, well-timed, choice-based nudges (default cap: 6 per day) whose 
 - Quiet hours, focus-mode integration (iOS Focus / Android DND) and a "pause everything for X hours" switch.
 - Every nudge is actionable from the lock screen (Start / Snooze 15 / Skip) so the user does not have to open the app and get lost.
 - Escalation is optional and user-designed (e.g. a louder alarm only for leave-now on flagged events).
-- Channels beyond phone, opt-in: smartwatch haptic taps (low-distraction), widget, optional message to an accountability buddy.
+- Where nudges fire: the app (exact) and the extension (while the browser runs); the website cannot ([deployments](../technology/deployments.md)). Wording is prepared ahead, since no model runs when a nudge is due. When both are in use, the one last active nudges, to avoid doubles; without background sync this can fail, and is to be tested.
+- Channels beyond these, opt-in: smartwatch haptic taps (low-distraction), widget, optional message to an accountability buddy.
 
 **Colour system.** Colour encodes *state and category*, never failure.
 
